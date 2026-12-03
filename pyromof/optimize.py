@@ -92,7 +92,8 @@ def create_energysystem(
     )
 
     if "combustor" in components:
-        buses.loc[len(buses.index)] = ["b_combustor_cap"]
+        if converters.loc[converters.label == "combustor", "investment"].item() is True:
+            buses.loc[len(buses.index)] = ["b_combustor_cap"]
 
     # Create Bus objects from buses table
 
@@ -1044,7 +1045,7 @@ def create_energysystem(
 
     print("Solving the model...")
     om.solve(
-        solver="gurobi",
+        solver="gurobi", # e.g. cbc, gurobi
         tee=True,
         # cmdline_options={"MIPGap":0.02, "MIPFocus": 1, "TimeLimit": 1800},
     )
