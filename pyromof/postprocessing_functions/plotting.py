@@ -164,6 +164,8 @@ def plot_cost_sequences(df_dict, scenario, RESULTS):
 
 def plot_cost_scalars(scalcosts, scenario, RESULTS):
     total = scalcosts[scenario].sum()
+    # Items without costs are not shown in the plot
+    scalcosts = scalcosts[scalcosts[scenario].fillna(0).abs() > 1e-9]
 
     fig = px.bar(scalcosts, x="type", y=scenario, color="variable", barmode="stack")
 
