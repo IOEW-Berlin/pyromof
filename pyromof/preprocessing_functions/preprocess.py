@@ -48,13 +48,14 @@ def retrieve_scenario_from_input_data(general_df: pd.DataFrame) -> str:
 @typechecked
 def matches_scenario(scenario_to_check: str, scenario_wanted: str) -> bool:
     """
-    Checks whether the string "scenario to check" is either "all" or
-    includes the "scenario_wanted".
+    Checks whether "scenario_to_check" is either "all" or contains
+    "scenario_wanted" as a comma-separated scenario.
     "scenario_wanted" should be the scenario to be optimized,
     and "scenario_to_check" a scenario field
     from the input data.
     """
-    return scenario_to_check == "all" or scenario_wanted in scenario_to_check
+    scenarios = [scenario.strip() for scenario in scenario_to_check.split(",")]
+    return scenario_to_check == "all" or scenario_wanted in scenarios
 
 
 @typechecked
