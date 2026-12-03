@@ -15,12 +15,26 @@ from pyromof.paths import (
 from pyromof.postprocessing_functions.postprocessing import merge_duplicate_flows_at_buses
 
 
-def prepare_amount_sequences_for_plotting(RESULTS):
+def read_units_of_buses(input_data_path):
+    """
+    Reads the unit of each bus from the converters sheet of the input data.
+    The unit of a bus is given in the column to the right of the bus column.
+    """
+    converters = pd.read_excel(input_data_path, sheet_name="converters")
+    columns = list(converters.columns)
+    units = {}
+    for col in [c for c in columns if c.startswith(("bus_in", "bus_out"))]:
+        unit_col = columns[columns.index(col) + 1]
+        for bus, unit in converters[[col, unit_col]].dropna(subset=[col]).values:
+            if units.setdefault(bus, unit) != unit:
+                raise ValueError(f"The bus {bus} has different units in the input data.")
+    return units
+
+
+def prepare_amount_sequences_for_plotting(RESULTS, units):
     """
     Reads the csv file with the sequences from the optimization results and splits it into
     2 according to the unit of the flows.
-    # TODO: Save input data in optimize.py and retrieve units from the input data
-    # instead of specifying them in the script.
     """
     amount_sequences = pd.read_csv(
         os.path.join(RESULTS, "sequences.csv"),
@@ -28,23 +42,6 @@ def prepare_amount_sequences_for_plotting(RESULTS):
         index_col=0,
         parse_dates=True,
     )
-    units = {
-        "b_biochar": "kg",
-        "b_biochar_raw": "kg",
-        "b_co2": "kg",
-        "b_electricity": "kWh",
-        "b_electricity_2": "kWh",
-        "b_heat_ht": "kWh",
-        "b_heat_lt": "kWh",
-        "b_oil": "kg",
-        "b_biomass": "kg",
-        "b_biomass_dry": "kg",
-        "b_heat_mt": "kWh",
-        "b_syngas_hot": "kWh",
-        "b_syngas_cold": "kWh",
-        "b_h2": "kWh",
-        "b_valuable_biochar": "kg",
-    }
     # Equal flows of buses with one inflow and one outflow are plotted as one line
     amount_sequences = merge_duplicate_flows_at_buses(amount_sequences, units.keys())
     # Flows that are 0 in all timesteps are not plotted
@@ -263,7 +260,10 @@ def plot(scenario, RESULTS):
     plot_cost_sequences(df_dict, scenario, RESULTS)
     scalcosts = helpers.prepare_cost_scalars_for_plotting(RESULTS, "scalar_results.csv", scenario)
     plot_cost_scalars(scalcosts, scenario, RESULTS)
-    sequences_in_kg, sequences_in_kWh = prepare_amount_sequences_for_plotting(RESULTS)
+    meta_info_dir = scenario_meta_info_path(scenario)
+    input_data_path = meta_info_dir / "input_preprocessed" / "input_data_with_applied_policies.xlsx"
+    units = read_units_of_buses(input_data_path)
+    sequences_in_kg, sequences_in_kWh = prepare_amount_sequences_for_plotting(RESULTS, units)
     plot_amount_sequences(sequences_in_kg, sequences_in_kWh, scenario, RESULTS)
     storage_contents = pd.read_csv(
         os.path.join(RESULTS, "storage_contents.csv"),
@@ -272,8 +272,6 @@ def plot(scenario, RESULTS):
         parse_dates=True,
     )
     plot_storage_content(storage_contents, scenario, RESULTS)
-    meta_info_dir = scenario_meta_info_path(scenario)
-    input_data_path = meta_info_dir / "input_preprocessed" / "input_data_with_applied_policies.xlsx"
     profiles = pd.read_excel(input_data_path, sheet_name="profiles", index_col=0, parse_dates=True)
     sinks = pd.read_excel(input_data_path, sheet_name="sinks", index_col=0)
     plot_demand_and_revenue_for_elec_and_heat(profiles, sinks, scenario, RESULTS)
