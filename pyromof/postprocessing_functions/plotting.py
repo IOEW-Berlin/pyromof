@@ -12,6 +12,7 @@ from pyromof.paths import (
     scenario_meta_info_path,
     scenario_results_path,
 )
+from pyromof.postprocessing_functions.postprocessing import merge_duplicate_flows_at_buses
 
 
 def prepare_amount_sequences_for_plotting(RESULTS):
@@ -44,6 +45,10 @@ def prepare_amount_sequences_for_plotting(RESULTS):
         "b_h2": "kWh",
         "b_valuable_biochar": "kg",
     }
+    # Equal flows of buses with one inflow and one outflow are plotted as one line
+    amount_sequences = merge_duplicate_flows_at_buses(amount_sequences, units.keys())
+    # Flows that are 0 in all timesteps are not plotted
+    amount_sequences = amount_sequences.loc[:, amount_sequences.fillna(0).abs().gt(1e-9).any()]
 
     sequences_in_kg = pd.DataFrame(index=amount_sequences.index)
     sequences_in_kWh = pd.DataFrame(index=amount_sequences.index)
@@ -76,27 +81,32 @@ def plot_amount_sequences(sequences_in_kg, sequences_in_kWh, scenario, RESULTS):
     and plots them as line plots one below the other.
     """
     fig = make_subplots(rows=2, cols=1)
+    # Each subplot has its own colors and its own legend
+    colors_kg = px.colors.qualitative.Plotly
+    colors_kWh = px.colors.qualitative.Dark24
 
-    for col in sequences_in_kg.columns:
+    for i, col in enumerate(sequences_in_kg.columns):
         fig.add_trace(
             go.Scatter(
                 x=sequences_in_kg.index,
                 y=sequences_in_kg[col],
                 mode="lines",
-                line=dict(dash="solid"),
+                line=dict(dash="solid", color=colors_kg[i % len(colors_kg)]),
                 name=col,
+                legend="legend",
             ),
             row=1,
             col=1,
         )
-    for col in sequences_in_kWh.columns:
+    for i, col in enumerate(sequences_in_kWh.columns):
         fig.add_trace(
             go.Scatter(
                 x=sequences_in_kWh.index,
                 y=sequences_in_kWh[col],
                 mode="lines",
-                line=dict(dash="solid"),
+                line=dict(dash="solid", color=colors_kWh[i % len(colors_kWh)]),
                 name=col,
+                legend="legend2",
             ),
             row=2,
             col=1,
@@ -104,7 +114,12 @@ def plot_amount_sequences(sequences_in_kg, sequences_in_kWh, scenario, RESULTS):
 
     fig.update_yaxes(title_text="kg/hour", row=1)
     fig.update_yaxes(title_text="kWh/hour", row=2)
-    fig.update_layout(hoverlabel_namelength=-1)
+    fig.update_layout(
+        hoverlabel_namelength=-1,
+        # One legend per subplot; a double click on its title hides or shows all its lines
+        legend=dict(title_text="kg/hour", y=1, yanchor="top", titledoubleclick="toggle"),
+        legend2=dict(title_text="kWh/hour", y=0.425, yanchor="top", titledoubleclick="toggle"),
+    )
     fig.write_html(os.path.join(RESULTS, "amount_sequences_{}.html".format(scenario)))
 
 
