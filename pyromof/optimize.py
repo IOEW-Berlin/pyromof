@@ -123,7 +123,9 @@ def create_energysystem(
         biochar_market = solph.components.Sink(
             label="biochar_market",
             inputs={
-                busd[row.bus_in.item()]: solph.Flow(variable_costs=row.variable_costs.item()),
+                busd[row.bus_in.item()]: solph.Flow(
+                    variable_costs=row.variable_costs.item()
+                ),
             },
         )
         es.add(biochar_market)
@@ -151,7 +153,9 @@ def create_energysystem(
             inputs={
                 busd[row.bus_in.item()]: solph.Flow(
                     nominal_capacity=row.nominal_capacity.item(),
-                    variable_costs=get_value_or_profile(row, "variable_costs", profiles),
+                    variable_costs=get_value_or_profile(
+                        row, "variable_costs", profiles
+                    ),
                 )
             },
         )
@@ -185,7 +189,9 @@ def create_energysystem(
                     nominal_capacity=row.nominal_capacity.item(),
                     min=get_value_or_profile(row, "min", profiles),
                     max=get_value_or_profile(row, "max", profiles),
-                    variable_costs=get_value_or_profile(row, "variable_costs", profiles),
+                    variable_costs=get_value_or_profile(
+                        row, "variable_costs", profiles
+                    ),
                 )
             },
         )
@@ -252,28 +258,20 @@ def create_energysystem(
         es.add(heat_ht_excess)
 
     # SOURCES
-    if "biomass" in components:
-        row = sources.loc[sources.label == "biomass", :]
-        biomass = solph.components.Source(
-            label="biomass",
+    for source_label in sources.label.tolist():
+        row = sources.loc[sources.label == source_label, :]
+        source = solph.components.Source(
+            label=source_label,
             outputs={
                 busd[row.bus_out.item()]: solph.Flow(
                     nominal_capacity=row.nominal_capacity.item(),
-                    variable_costs=row.variable_costs.item(),
+                    variable_costs=get_value_or_profile(
+                        row, "variable_costs", profiles
+                    ),
                 )
             },
         )
-        es.add(biomass)
-
-    if "heat_source" in components:
-        row = sources.loc[sources.label == "heat_source", :]
-        heat_source = solph.components.Source(
-            label="heat_source",
-            outputs={
-                busd[row.bus_out.item()]: solph.Flow(variable_costs=row.variable_costs.item())
-            },
-        )
-        es.add(heat_source)
+        es.add(source)
 
     # CONVERTERS
 
@@ -286,7 +284,9 @@ def create_energysystem(
                 inputs={busd[row.bus_in_1.item()]: solph.Flow()},
                 outputs={
                     busd[row.bus_out_1.item()]: solph.Flow(
-                        nominal_capacity=solph.Investment(ep_costs=epc, minimum=row.minimum.item())
+                        nominal_capacity=solph.Investment(
+                            ep_costs=epc, minimum=row.minimum.item()
+                        )
                     ),
                     busd[row.bus_out_2.item()]: solph.Flow(),
                 },
@@ -321,7 +321,9 @@ def create_energysystem(
                 inputs={busd[row.bus_in_1.item()]: solph.Flow()},
                 outputs={
                     busd[row.bus_out_1.item()]: solph.Flow(
-                        nominal_capacity=solph.Investment(ep_costs=epc, minimum=row.minimum.item()),
+                        nominal_capacity=solph.Investment(
+                            ep_costs=epc, minimum=row.minimum.item()
+                        ),
                     ),
                     busd[row.bus_out_2.item()]: solph.Flow(),
                     busd[row.bus_out_3.item()]: solph.Flow(),
@@ -364,7 +366,9 @@ def create_energysystem(
                 inputs={busd[row.bus_in_1.item()]: solph.Flow()},
                 outputs={
                     busd[row.bus_out_1.item()]: solph.Flow(
-                        nominal_capacity=solph.Investment(ep_costs=epc, minimum=row.minimum.item()),
+                        nominal_capacity=solph.Investment(
+                            ep_costs=epc, minimum=row.minimum.item()
+                        ),
                     ),
                 },
                 conversion_factors={
@@ -397,7 +401,9 @@ def create_energysystem(
                 inputs={busd[row.bus_in_1.item()]: solph.Flow()},
                 outputs={
                     busd[row.bus_out_1.item()]: solph.Flow(
-                        nominal_capacity=solph.Investment(ep_costs=epc, minimum=row.minimum.item()),
+                        nominal_capacity=solph.Investment(
+                            ep_costs=epc, minimum=row.minimum.item()
+                        ),
                     ),
                 },
                 conversion_factors={
@@ -657,7 +663,9 @@ def create_energysystem(
                 label="combustor_to_out1",
                 inputs={
                     busd["b_combustor_cap"]: solph.Flow(
-                        nominal_capacity=solph.Investment(ep_costs=epc, minimum=row.minimum.item()),
+                        nominal_capacity=solph.Investment(
+                            ep_costs=epc, minimum=row.minimum.item()
+                        ),
                     ),
                 },
                 outputs={
@@ -710,7 +718,9 @@ def create_energysystem(
                 },
                 outputs={
                     busd[row.bus_out_1.item()]: solph.Flow(
-                        nominal_capacity=solph.Investment(ep_costs=epc, minimum=row.minimum.item())
+                        nominal_capacity=solph.Investment(
+                            ep_costs=epc, minimum=row.minimum.item()
+                        )
                     ),  # cold syngas
                     busd[row.bus_out_2.item()]: solph.Flow(),  # heat
                     busd[row.bus_out_3.item()]: solph.Flow(),  # oil
@@ -845,7 +855,9 @@ def create_energysystem(
             full_load_hours_limit_percentage = float(
                 active_policies["limitation of subsidized full load hours"]
             )
-            full_load_hours_limit = full_load_hours_limit_percentage / 100 * len(om.TIMESTEPS)
+            full_load_hours_limit = (
+                full_load_hours_limit_percentage / 100 * len(om.TIMESTEPS)
+            )
 
             # The limit is based on the capacity of the chp or orc, depending on the active scenario
             generator_row = converters.loc[converters.label.isin(["chp", "orc"])]
@@ -859,18 +871,24 @@ def create_energysystem(
                 )
 
                 if generator_row.investment.item() is True:
-                    capacity = om.InvestmentFlowBlock.invest[generator, electricity_bus_out, 0]
+                    capacity = om.InvestmentFlowBlock.invest[
+                        generator, electricity_bus_out, 0
+                    ]
                 elif generator_row.investment.item() is False:
                     capacity = generator_row.nominal_capacity.item()
                 return subsidized_electricity <= full_load_hours_limit * capacity
 
-            om.limit_subsidized_full_load_hours = Constraint(rule=full_load_hours_constraint)
+            om.limit_subsidized_full_load_hours = Constraint(
+                rule=full_load_hours_constraint
+            )
 
         if "limitation of subsidized operation time" in active_policies:
             operation_time_limit_percentage = float(
                 active_policies["limitation of subsidized operation time"]
             )
-            operation_time_limit = operation_time_limit_percentage / 100 * len(om.TIMESTEPS)
+            operation_time_limit = (
+                operation_time_limit_percentage / 100 * len(om.TIMESTEPS)
+            )
 
             def operation_time_constraint(om):
                 operation_time = sum(
@@ -881,7 +899,9 @@ def create_energysystem(
                 )
                 return operation_time <= operation_time_limit
 
-            om.limit_subsidized_operation_time = Constraint(rule=operation_time_constraint)
+            om.limit_subsidized_operation_time = Constraint(
+                rule=operation_time_constraint
+            )
 
     if "pyrolysis" in components:
         row = converters.loc[converters.label == "pyrolysis"]
@@ -934,7 +954,9 @@ def create_energysystem(
                     out1 = om.flow[pyrolysis_component, bus_out_1, t]
                     out1_prev = om.flow[pyrolysis_component, bus_out_1, t - 1]
 
-                    status_t = om.NonConvexFlowBlock.status[pyrolysis_component, bus_out_1, t]
+                    status_t = om.NonConvexFlowBlock.status[
+                        pyrolysis_component, bus_out_1, t
+                    ]
                     status_prev = om.NonConvexFlowBlock.status[
                         pyrolysis_component, bus_out_1, t - 1
                     ]
@@ -959,7 +981,9 @@ def create_energysystem(
             bus_out = busd[generator_row.bus_out_1.item()]
             capacity = generator_row.nominal_capacity.item()
 
-            policy_row = data["policies"].loc[data["policies"]["policy"] == "high load time"]
+            policy_row = data["policies"].loc[
+                data["policies"]["policy"] == "high load time"
+            ]
             min_load = float(policy_row["value 1"].values[0]) / 100
             min_load_time_percentage = float(policy_row["value 2"].values[0])
             min_load_time = min_load_time_percentage / 100 * len(om.TIMESTEPS)
@@ -968,13 +992,16 @@ def create_energysystem(
 
             def high_load_status_rule(om, t):
                 return (
-                    om.flow[generator, bus_out, t] >= min_load * capacity * om.HIGH_LOAD_STATUS[t]
+                    om.flow[generator, bus_out, t]
+                    >= min_load * capacity * om.HIGH_LOAD_STATUS[t]
                 )
 
             om.high_load_link = Constraint(om.TIMESTEPS, rule=high_load_status_rule)
 
             def high_load_time_rule(om):
-                return sum(om.HIGH_LOAD_STATUS[t] for t in om.TIMESTEPS) >= min_load_time
+                return (
+                    sum(om.HIGH_LOAD_STATUS[t] for t in om.TIMESTEPS) >= min_load_time
+                )
 
             om.minimum_load_constraint = Constraint(rule=high_load_time_rule)
 
@@ -1027,12 +1054,16 @@ def create_energysystem(
             setattr(
                 om,
                 f"flow_count_limit_charge_{idx}",
-                Constraint(om.TIMESTEPS, rule=make_limit_charge(bus_in, storage_component)),
+                Constraint(
+                    om.TIMESTEPS, rule=make_limit_charge(bus_in, storage_component)
+                ),
             )
             setattr(
                 om,
                 f"flow_count_limit_discharge_{idx}",
-                Constraint(om.TIMESTEPS, rule=make_limit_discharge(storage_component, bus_out)),
+                Constraint(
+                    om.TIMESTEPS, rule=make_limit_discharge(storage_component, bus_out)
+                ),
             )
             if row.investment is True:
                 charge_rate = row.charge_rate
@@ -1067,7 +1098,7 @@ def create_energysystem(
 
     print("Solving the model...")
     om.solve(
-        solver="gurobi",
+        solver="cbc",
         tee=True,
         # cmdline_options={"MIPGap":0.02, "MIPFocus": 1, "TimeLimit": 1800},
     )
@@ -1075,11 +1106,14 @@ def create_energysystem(
     # Check solver status
     if (
         om.solver_results.Solver.Status == SolverStatus.warning
-        or om.solver_results.Solver.termination_condition == TerminationCondition.infeasible
+        or om.solver_results.Solver.termination_condition
+        == TerminationCondition.infeasible
     ):
         print("\n=== MODEL IS INFEASIBLE ===")
         print(f"Solver Status: {om.solver_results.Solver.Status}")
-        print(f"Termination Condition: {om.solver_results.Solver.termination_condition}")
+        print(
+            f"Termination Condition: {om.solver_results.Solver.termination_condition}"
+        )
 
     elif om.solver_results.Solver.termination_condition == TerminationCondition.optimal:
         print("\n=== MODEL SOLVED SUCCESSFULLY ===")
@@ -1124,11 +1158,15 @@ def save_results(
         series = list([b for a, b in flows.items() if a == col][0].variable_costs)
         df[col] = series[: len(time) - 1]
     variable_costs = helpers.convert_tuple_columnnames_to_strings(df)
-    variable_costs.to_csv(os.path.join(DUMPING_SPACE, "variable_costs_from_model.csv"), sep=";")
+    variable_costs.to_csv(
+        os.path.join(DUMPING_SPACE, "variable_costs_from_model.csv"), sep=";"
+    )
 
     if epcs is not None:
         epcs_df = pd.DataFrame(epcs.items(), columns=["object", "value"])
-        epcs_df.to_csv(os.path.join(DUMPING_SPACE, "epcs_from_optimization.csv"), sep=";")
+        epcs_df.to_csv(
+            os.path.join(DUMPING_SPACE, "epcs_from_optimization.csv"), sep=";"
+        )
 
     # dump the EnergySystem
     es.dump(dpath=DUMPING_SPACE, filename="es_dump.oemof")
@@ -1137,7 +1175,9 @@ def save_results(
 
 def optimize():
     data, time, scenario, epcs = preprocess("input_data.xlsx")
-    SCENARIO_PATH, META_INFO, DUMPING_SPACE = helpers.define_and_create_folders(ROOT_PATH, scenario)
+    SCENARIO_PATH, META_INFO, DUMPING_SPACE = helpers.define_and_create_folders(
+        ROOT_PATH, scenario
+    )
 
     # Save current input data version in the scenario folder
     shutil.copy("input_data.xlsx", os.path.join(META_INFO, "input_data.xlsx"))
