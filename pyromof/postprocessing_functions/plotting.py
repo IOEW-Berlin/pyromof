@@ -219,11 +219,10 @@ def plot_storage_content(storage_content, scenario, RESULTS):
 
 
 def plot_demand_and_revenue_for_elec_and_heat(profiles, sinks, scenario, RESULTS):
-    # Creates a line plot with the demand and revenue for electricity and heat over time
-    if "sliding_premium_profile" in profiles.columns:
-        profile_column = profiles["sliding_premium_profile"]
-    else:
-        profile_column = profiles[sinks.loc["electricity_grid", "variable_costs"]]
+    # Creates a line plot with the electricity price and the heat demand over time
+    # The column variable_costs holds either the name of a profile or a fixed value.
+    market_price = sinks.loc["electricity_grid", "variable_costs"]
+    market_price = profiles[market_price] if isinstance(market_price, str) else market_price
     # The heat demand is limited by the max value of the heat sink, as in the model.
     # The column max holds either the name of a profile or a fixed value.
     heat_sink = sinks.loc["heat_demand_mt"]
@@ -235,14 +234,27 @@ def plot_demand_and_revenue_for_elec_and_heat(profiles, sinks, scenario, RESULTS
     fig.add_trace(
         go.Scatter(
             x=profiles.index,
-            y=profile_column,
+            y=pd.Series(market_price, index=profiles.index) * -1,
             mode="lines",
             line=dict(dash="solid"),
-            name="Electricity revenue",
+            name="Electricity price (market)",
         ),
         row=1,
         col=1,
     )
+    # The profile exists if the sliding premium or the feed in tariff is active
+    if "profile_electricity_grid_subsidy" in profiles.columns:
+        fig.add_trace(
+            go.Scatter(
+                x=profiles.index,
+                y=profiles["profile_electricity_grid_subsidy"] * -1,
+                mode="lines",
+                line=dict(dash="solid"),
+                name="Electricity price with subsidy",
+            ),
+            row=1,
+            col=1,
+        )
     fig.add_trace(
         go.Scatter(
             x=profiles.index,
