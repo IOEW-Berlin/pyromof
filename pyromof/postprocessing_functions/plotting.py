@@ -224,6 +224,12 @@ def plot_demand_and_revenue_for_elec_and_heat(profiles, sinks, scenario, RESULTS
         profile_column = profiles["sliding_premium_profile"]
     else:
         profile_column = profiles[sinks.loc["electricity_grid", "variable_costs"]]
+    # The heat demand is limited by the max value of the heat sink, as in the model.
+    # The column max holds either the name of a profile or a fixed value.
+    heat_sink = sinks.loc["heat_demand_mt"]
+    heat_max = heat_sink["max"]
+    heat_max = profiles[heat_max] if isinstance(heat_max, str) else heat_max
+    heat_demand_max = heat_max * heat_sink["nominal_capacity"]
     fig = make_subplots(rows=2, cols=1)
 
     fig.add_trace(
@@ -240,7 +246,7 @@ def plot_demand_and_revenue_for_elec_and_heat(profiles, sinks, scenario, RESULTS
     fig.add_trace(
         go.Scatter(
             x=profiles.index,
-            y=profiles["heat_village"],
+            y=pd.Series(heat_demand_max, index=profiles.index),
             mode="lines",
             line=dict(dash="solid"),
             name="Heat demand",
@@ -273,6 +279,8 @@ def plot(scenario, RESULTS):
     )
     plot_storage_content(storage_contents, scenario, RESULTS)
     profiles = pd.read_excel(input_data_path, sheet_name="profiles", index_col=0, parse_dates=True)
+    # The profiles are saved for the whole year, only the optimized time period is plotted
+    profiles = profiles[profiles.index.isin(storage_contents.index)]
     sinks = pd.read_excel(input_data_path, sheet_name="sinks", index_col=0)
     plot_demand_and_revenue_for_elec_and_heat(profiles, sinks, scenario, RESULTS)
 
