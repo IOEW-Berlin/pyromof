@@ -1,0 +1,11 @@
+;object;value
+0;biomass_dryer;
+1;pyrolysis;50.78049952195449
+2;certificate_generator;
+3;condensor;0.0
+4;combustor;0.0
+5;heat_exchanger;0.015388989324242163
+6;orc;3.129683732924922
+7;syngas_storage;0.05442928231173777
+8;heat_storage;0.012883620429521738
+9;electricity_storage;0.6572335839142337
