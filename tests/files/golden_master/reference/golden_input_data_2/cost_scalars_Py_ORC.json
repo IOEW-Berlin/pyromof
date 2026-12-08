@@ -1,0 +1,1160 @@
+{
+ "data": [
+  {
+   "hovertemplate": "variable=b_biochar to biochar_market<br>type=%{x}<br>Py_ORC=%{y}<extra></extra>",
+   "legendgroup": "b_biochar to biochar_market",
+   "marker": {
+    "color": "#636efa",
+    "pattern": {
+     "shape": ""
+    }
+   },
+   "name": "b_biochar to biochar_market",
+   "orientation": "v",
+   "showlegend": true,
+   "textposition": "auto",
+   "x": [
+    "sum of variable costs [Euros]"
+   ],
+   "xaxis": "x",
+   "y": [
+    183498.0
+   ],
+   "yaxis": "y",
+   "type": "bar"
+  },
+  {
+   "hovertemplate": "variable=b_biochar_raw to certificate_generator<br>type=%{x}<br>Py_ORC=%{y}<extra></extra>",
+   "legendgroup": "b_biochar_raw to certificate_generator",
+   "marker": {
+    "color": "#EF553B",
+    "pattern": {
+     "shape": ""
+    }
+   },
+   "name": "b_biochar_raw to certificate_generator",
+   "orientation": "v",
+   "showlegend": true,
+   "textposition": "auto",
+   "x": [
+    "sum of variable costs [Euros]"
+   ],
+   "xaxis": "x",
+   "y": [
+    -0.0
+   ],
+   "yaxis": "y",
+   "type": "bar"
+  },
+  {
+   "hovertemplate": "variable=b_biomass to biomass_dryer<br>type=%{x}<br>Py_ORC=%{y}<extra></extra>",
+   "legendgroup": "b_biomass to biomass_dryer",
+   "marker": {
+    "color": "#00cc96",
+    "pattern": {
+     "shape": ""
+    }
+   },
+   "name": "b_biomass to biomass_dryer",
+   "orientation": "v",
+   "showlegend": true,
+   "textposition": "auto",
+   "x": [
+    "sum of variable costs [Euros]"
+   ],
+   "xaxis": "x",
+   "y": [
+    -0.0
+   ],
+   "yaxis": "y",
+   "type": "bar"
+  },
+  {
+   "hovertemplate": "variable=b_biomass_dry to pyrolysis<br>type=%{x}<br>Py_ORC=%{y}<extra></extra>",
+   "legendgroup": "b_biomass_dry to pyrolysis",
+   "marker": {
+    "color": "#ab63fa",
+    "pattern": {
+     "shape": ""
+    }
+   },
+   "name": "b_biomass_dry to pyrolysis",
+   "orientation": "v",
+   "showlegend": true,
+   "textposition": "auto",
+   "x": [
+    "sum of variable costs [Euros]"
+   ],
+   "xaxis": "x",
+   "y": [
+    -0.0
+   ],
+   "yaxis": "y",
+   "type": "bar"
+  },
+  {
+   "hovertemplate": "variable=b_co2 to co2_market<br>type=%{x}<br>Py_ORC=%{y}<extra></extra>",
+   "legendgroup": "b_co2 to co2_market",
+   "marker": {
+    "color": "#FFA15A",
+    "pattern": {
+     "shape": ""
+    }
+   },
+   "name": "b_co2 to co2_market",
+   "orientation": "v",
+   "showlegend": true,
+   "textposition": "auto",
+   "x": [
+    "sum of variable costs [Euros]"
+   ],
+   "xaxis": "x",
+   "y": [
+    10710.0
+   ],
+   "yaxis": "y",
+   "type": "bar"
+  },
+  {
+   "hovertemplate": "variable=b_electricity to electricity_grid<br>type=%{x}<br>Py_ORC=%{y}<extra></extra>",
+   "legendgroup": "b_electricity to electricity_grid",
+   "marker": {
+    "color": "#19d3f3",
+    "pattern": {
+     "shape": ""
+    }
+   },
+   "name": "b_electricity to electricity_grid",
+   "orientation": "v",
+   "showlegend": true,
+   "textposition": "auto",
+   "x": [
+    "sum of variable costs [Euros]"
+   ],
+   "xaxis": "x",
+   "y": [
+    828.3113906235158
+   ],
+   "yaxis": "y",
+   "type": "bar"
+  },
+  {
+   "hovertemplate": "variable=b_electricity to electricity_storage<br>type=%{x}<br>Py_ORC=%{y}<extra></extra>",
+   "legendgroup": "b_electricity to electricity_storage",
+   "marker": {
+    "color": "#FF6692",
+    "pattern": {
+     "shape": ""
+    }
+   },
+   "name": "b_electricity to electricity_storage",
+   "orientation": "v",
+   "showlegend": true,
+   "textposition": "auto",
+   "x": [
+    "sum of variable costs [Euros]"
+   ],
+   "xaxis": "x",
+   "y": [
+    -0.0
+   ],
+   "yaxis": "y",
+   "type": "bar"
+  },
+  {
+   "hovertemplate": "variable=b_heat_ht to heat_exchanger<br>type=%{x}<br>Py_ORC=%{y}<extra></extra>",
+   "legendgroup": "b_heat_ht to heat_exchanger",
+   "marker": {
+    "color": "#B6E880",
+    "pattern": {
+     "shape": ""
+    }
+   },
+   "name": "b_heat_ht to heat_exchanger",
+   "orientation": "v",
+   "showlegend": true,
+   "textposition": "auto",
+   "x": [
+    "sum of variable costs [Euros]"
+   ],
+   "xaxis": "x",
+   "y": [
+    -0.0
+   ],
+   "yaxis": "y",
+   "type": "bar"
+  },
+  {
+   "hovertemplate": "variable=b_heat_ht to heat_ht_excess<br>type=%{x}<br>Py_ORC=%{y}<extra></extra>",
+   "legendgroup": "b_heat_ht to heat_ht_excess",
+   "marker": {
+    "color": "#FF97FF",
+    "pattern": {
+     "shape": ""
+    }
+   },
+   "name": "b_heat_ht to heat_ht_excess",
+   "orientation": "v",
+   "showlegend": true,
+   "textposition": "auto",
+   "x": [
+    "sum of variable costs [Euros]"
+   ],
+   "xaxis": "x",
+   "y": [
+    -0.0
+   ],
+   "yaxis": "y",
+   "type": "bar"
+  },
+  {
+   "hovertemplate": "variable=b_heat_ht to orc<br>type=%{x}<br>Py_ORC=%{y}<extra></extra>",
+   "legendgroup": "b_heat_ht to orc",
+   "marker": {
+    "color": "#FECB52",
+    "pattern": {
+     "shape": ""
+    }
+   },
+   "name": "b_heat_ht to orc",
+   "orientation": "v",
+   "showlegend": true,
+   "textposition": "auto",
+   "x": [
+    "sum of variable costs [Euros]"
+   ],
+   "xaxis": "x",
+   "y": [
+    -0.0
+   ],
+   "yaxis": "y",
+   "type": "bar"
+  },
+  {
+   "hovertemplate": "variable=b_heat_ht to pyrolysis<br>type=%{x}<br>Py_ORC=%{y}<extra></extra>",
+   "legendgroup": "b_heat_ht to pyrolysis",
+   "marker": {
+    "color": "#636efa",
+    "pattern": {
+     "shape": ""
+    }
+   },
+   "name": "b_heat_ht to pyrolysis",
+   "orientation": "v",
+   "showlegend": true,
+   "textposition": "auto",
+   "x": [
+    "sum of variable costs [Euros]"
+   ],
+   "xaxis": "x",
+   "y": [
+    -0.0
+   ],
+   "yaxis": "y",
+   "type": "bar"
+  },
+  {
+   "hovertemplate": "variable=b_heat_lt to biomass_dryer<br>type=%{x}<br>Py_ORC=%{y}<extra></extra>",
+   "legendgroup": "b_heat_lt to biomass_dryer",
+   "marker": {
+    "color": "#EF553B",
+    "pattern": {
+     "shape": ""
+    }
+   },
+   "name": "b_heat_lt to biomass_dryer",
+   "orientation": "v",
+   "showlegend": true,
+   "textposition": "auto",
+   "x": [
+    "sum of variable costs [Euros]"
+   ],
+   "xaxis": "x",
+   "y": [
+    -0.0
+   ],
+   "yaxis": "y",
+   "type": "bar"
+  },
+  {
+   "hovertemplate": "variable=b_heat_lt to heat_lt_excess<br>type=%{x}<br>Py_ORC=%{y}<extra></extra>",
+   "legendgroup": "b_heat_lt to heat_lt_excess",
+   "marker": {
+    "color": "#00cc96",
+    "pattern": {
+     "shape": ""
+    }
+   },
+   "name": "b_heat_lt to heat_lt_excess",
+   "orientation": "v",
+   "showlegend": true,
+   "textposition": "auto",
+   "x": [
+    "sum of variable costs [Euros]"
+   ],
+   "xaxis": "x",
+   "y": [
+    -0.0
+   ],
+   "yaxis": "y",
+   "type": "bar"
+  },
+  {
+   "hovertemplate": "variable=b_heat_mt to heat_demand_mt<br>type=%{x}<br>Py_ORC=%{y}<extra></extra>",
+   "legendgroup": "b_heat_mt to heat_demand_mt",
+   "marker": {
+    "color": "#ab63fa",
+    "pattern": {
+     "shape": ""
+    }
+   },
+   "name": "b_heat_mt to heat_demand_mt",
+   "orientation": "v",
+   "showlegend": true,
+   "textposition": "auto",
+   "x": [
+    "sum of variable costs [Euros]"
+   ],
+   "xaxis": "x",
+   "y": [
+    7950.255498345077
+   ],
+   "yaxis": "y",
+   "type": "bar"
+  },
+  {
+   "hovertemplate": "variable=b_heat_mt to heat_storage<br>type=%{x}<br>Py_ORC=%{y}<extra></extra>",
+   "legendgroup": "b_heat_mt to heat_storage",
+   "marker": {
+    "color": "#FFA15A",
+    "pattern": {
+     "shape": ""
+    }
+   },
+   "name": "b_heat_mt to heat_storage",
+   "orientation": "v",
+   "showlegend": true,
+   "textposition": "auto",
+   "x": [
+    "sum of variable costs [Euros]"
+   ],
+   "xaxis": "x",
+   "y": [
+    -0.0
+   ],
+   "yaxis": "y",
+   "type": "bar"
+  },
+  {
+   "hovertemplate": "variable=b_oil to oil_market<br>type=%{x}<br>Py_ORC=%{y}<extra></extra>",
+   "legendgroup": "b_oil to oil_market",
+   "marker": {
+    "color": "#19d3f3",
+    "pattern": {
+     "shape": ""
+    }
+   },
+   "name": "b_oil to oil_market",
+   "orientation": "v",
+   "showlegend": true,
+   "textposition": "auto",
+   "x": [
+    "sum of variable costs [Euros]"
+   ],
+   "xaxis": "x",
+   "y": [
+    -0.0
+   ],
+   "yaxis": "y",
+   "type": "bar"
+  },
+  {
+   "hovertemplate": "variable=b_syngas_cold to combustor_cold<br>type=%{x}<br>Py_ORC=%{y}<extra></extra>",
+   "legendgroup": "b_syngas_cold to combustor_cold",
+   "marker": {
+    "color": "#FF6692",
+    "pattern": {
+     "shape": ""
+    }
+   },
+   "name": "b_syngas_cold to combustor_cold",
+   "orientation": "v",
+   "showlegend": true,
+   "textposition": "auto",
+   "x": [
+    "sum of variable costs [Euros]"
+   ],
+   "xaxis": "x",
+   "y": [
+    -0.0
+   ],
+   "yaxis": "y",
+   "type": "bar"
+  },
+  {
+   "hovertemplate": "variable=b_syngas_cold to syngas_storage<br>type=%{x}<br>Py_ORC=%{y}<extra></extra>",
+   "legendgroup": "b_syngas_cold to syngas_storage",
+   "marker": {
+    "color": "#B6E880",
+    "pattern": {
+     "shape": ""
+    }
+   },
+   "name": "b_syngas_cold to syngas_storage",
+   "orientation": "v",
+   "showlegend": true,
+   "textposition": "auto",
+   "x": [
+    "sum of variable costs [Euros]"
+   ],
+   "xaxis": "x",
+   "y": [
+    -0.0
+   ],
+   "yaxis": "y",
+   "type": "bar"
+  },
+  {
+   "hovertemplate": "variable=b_syngas_hot to combustor_hot<br>type=%{x}<br>Py_ORC=%{y}<extra></extra>",
+   "legendgroup": "b_syngas_hot to combustor_hot",
+   "marker": {
+    "color": "#FF97FF",
+    "pattern": {
+     "shape": ""
+    }
+   },
+   "name": "b_syngas_hot to combustor_hot",
+   "orientation": "v",
+   "showlegend": true,
+   "textposition": "auto",
+   "x": [
+    "sum of variable costs [Euros]"
+   ],
+   "xaxis": "x",
+   "y": [
+    -0.0
+   ],
+   "yaxis": "y",
+   "type": "bar"
+  },
+  {
+   "hovertemplate": "variable=b_syngas_hot to condensor<br>type=%{x}<br>Py_ORC=%{y}<extra></extra>",
+   "legendgroup": "b_syngas_hot to condensor",
+   "marker": {
+    "color": "#FECB52",
+    "pattern": {
+     "shape": ""
+    }
+   },
+   "name": "b_syngas_hot to condensor",
+   "orientation": "v",
+   "showlegend": true,
+   "textposition": "auto",
+   "x": [
+    "sum of variable costs [Euros]"
+   ],
+   "xaxis": "x",
+   "y": [
+    -0.0
+   ],
+   "yaxis": "y",
+   "type": "bar"
+  },
+  {
+   "hovertemplate": "variable=biomass to b_biomass<br>type=%{x}<br>Py_ORC=%{y}<extra></extra>",
+   "legendgroup": "biomass to b_biomass",
+   "marker": {
+    "color": "#636efa",
+    "pattern": {
+     "shape": ""
+    }
+   },
+   "name": "biomass to b_biomass",
+   "orientation": "v",
+   "showlegend": true,
+   "textposition": "auto",
+   "x": [
+    "sum of variable costs [Euros]"
+   ],
+   "xaxis": "x",
+   "y": [
+    -25200.0
+   ],
+   "yaxis": "y",
+   "type": "bar"
+  },
+  {
+   "hovertemplate": "variable=biomass_dryer to b_biomass_dry<br>type=%{x}<br>Py_ORC=%{y}<extra></extra>",
+   "legendgroup": "biomass_dryer to b_biomass_dry",
+   "marker": {
+    "color": "#EF553B",
+    "pattern": {
+     "shape": ""
+    }
+   },
+   "name": "biomass_dryer to b_biomass_dry",
+   "orientation": "v",
+   "showlegend": true,
+   "textposition": "auto",
+   "x": [
+    "sum of variable costs [Euros]"
+   ],
+   "xaxis": "x",
+   "y": [
+    -0.0
+   ],
+   "yaxis": "y",
+   "type": "bar"
+  },
+  {
+   "hovertemplate": "variable=certificate_generator to b_biochar<br>type=%{x}<br>Py_ORC=%{y}<extra></extra>",
+   "legendgroup": "certificate_generator to b_biochar",
+   "marker": {
+    "color": "#00cc96",
+    "pattern": {
+     "shape": ""
+    }
+   },
+   "name": "certificate_generator to b_biochar",
+   "orientation": "v",
+   "showlegend": true,
+   "textposition": "auto",
+   "x": [
+    "sum of variable costs [Euros]"
+   ],
+   "xaxis": "x",
+   "y": [
+    -0.0
+   ],
+   "yaxis": "y",
+   "type": "bar"
+  },
+  {
+   "hovertemplate": "variable=certificate_generator to b_co2<br>type=%{x}<br>Py_ORC=%{y}<extra></extra>",
+   "legendgroup": "certificate_generator to b_co2",
+   "marker": {
+    "color": "#ab63fa",
+    "pattern": {
+     "shape": ""
+    }
+   },
+   "name": "certificate_generator to b_co2",
+   "orientation": "v",
+   "showlegend": true,
+   "textposition": "auto",
+   "x": [
+    "sum of variable costs [Euros]"
+   ],
+   "xaxis": "x",
+   "y": [
+    -0.0
+   ],
+   "yaxis": "y",
+   "type": "bar"
+  },
+  {
+   "hovertemplate": "variable=combustor_cold to b_heat_ht<br>type=%{x}<br>Py_ORC=%{y}<extra></extra>",
+   "legendgroup": "combustor_cold to b_heat_ht",
+   "marker": {
+    "color": "#FFA15A",
+    "pattern": {
+     "shape": ""
+    }
+   },
+   "name": "combustor_cold to b_heat_ht",
+   "orientation": "v",
+   "showlegend": true,
+   "textposition": "auto",
+   "x": [
+    "sum of variable costs [Euros]"
+   ],
+   "xaxis": "x",
+   "y": [
+    -0.0
+   ],
+   "yaxis": "y",
+   "type": "bar"
+  },
+  {
+   "hovertemplate": "variable=combustor_hot to b_heat_ht<br>type=%{x}<br>Py_ORC=%{y}<extra></extra>",
+   "legendgroup": "combustor_hot to b_heat_ht",
+   "marker": {
+    "color": "#19d3f3",
+    "pattern": {
+     "shape": ""
+    }
+   },
+   "name": "combustor_hot to b_heat_ht",
+   "orientation": "v",
+   "showlegend": true,
+   "textposition": "auto",
+   "x": [
+    "sum of variable costs [Euros]"
+   ],
+   "xaxis": "x",
+   "y": [
+    -0.0
+   ],
+   "yaxis": "y",
+   "type": "bar"
+  },
+  {
+   "hovertemplate": "variable=condensor to b_heat_mt<br>type=%{x}<br>Py_ORC=%{y}<extra></extra>",
+   "legendgroup": "condensor to b_heat_mt",
+   "marker": {
+    "color": "#FF6692",
+    "pattern": {
+     "shape": ""
+    }
+   },
+   "name": "condensor to b_heat_mt",
+   "orientation": "v",
+   "showlegend": true,
+   "textposition": "auto",
+   "x": [
+    "sum of variable costs [Euros]"
+   ],
+   "xaxis": "x",
+   "y": [
+    -0.0
+   ],
+   "yaxis": "y",
+   "type": "bar"
+  },
+  {
+   "hovertemplate": "variable=condensor to b_oil<br>type=%{x}<br>Py_ORC=%{y}<extra></extra>",
+   "legendgroup": "condensor to b_oil",
+   "marker": {
+    "color": "#B6E880",
+    "pattern": {
+     "shape": ""
+    }
+   },
+   "name": "condensor to b_oil",
+   "orientation": "v",
+   "showlegend": true,
+   "textposition": "auto",
+   "x": [
+    "sum of variable costs [Euros]"
+   ],
+   "xaxis": "x",
+   "y": [
+    -0.0
+   ],
+   "yaxis": "y",
+   "type": "bar"
+  },
+  {
+   "hovertemplate": "variable=condensor to b_syngas_cold<br>type=%{x}<br>Py_ORC=%{y}<extra></extra>",
+   "legendgroup": "condensor to b_syngas_cold",
+   "marker": {
+    "color": "#FF97FF",
+    "pattern": {
+     "shape": ""
+    }
+   },
+   "name": "condensor to b_syngas_cold",
+   "orientation": "v",
+   "showlegend": true,
+   "textposition": "auto",
+   "x": [
+    "sum of variable costs [Euros]"
+   ],
+   "xaxis": "x",
+   "y": [
+    -0.0
+   ],
+   "yaxis": "y",
+   "type": "bar"
+  },
+  {
+   "hovertemplate": "variable=electricity_storage to b_electricity<br>type=%{x}<br>Py_ORC=%{y}<extra></extra>",
+   "legendgroup": "electricity_storage to b_electricity",
+   "marker": {
+    "color": "#FECB52",
+    "pattern": {
+     "shape": ""
+    }
+   },
+   "name": "electricity_storage to b_electricity",
+   "orientation": "v",
+   "showlegend": true,
+   "textposition": "auto",
+   "x": [
+    "sum of variable costs [Euros]"
+   ],
+   "xaxis": "x",
+   "y": [
+    -0.0
+   ],
+   "yaxis": "y",
+   "type": "bar"
+  },
+  {
+   "hovertemplate": "variable=heat_exchanger to b_heat_mt<br>type=%{x}<br>Py_ORC=%{y}<extra></extra>",
+   "legendgroup": "heat_exchanger to b_heat_mt",
+   "marker": {
+    "color": "#636efa",
+    "pattern": {
+     "shape": ""
+    }
+   },
+   "name": "heat_exchanger to b_heat_mt",
+   "orientation": "v",
+   "showlegend": true,
+   "textposition": "auto",
+   "x": [
+    "sum of variable costs [Euros]"
+   ],
+   "xaxis": "x",
+   "y": [
+    -0.0
+   ],
+   "yaxis": "y",
+   "type": "bar"
+  },
+  {
+   "hovertemplate": "variable=heat_source to b_heat_ht<br>type=%{x}<br>Py_ORC=%{y}<extra></extra>",
+   "legendgroup": "heat_source to b_heat_ht",
+   "marker": {
+    "color": "#EF553B",
+    "pattern": {
+     "shape": ""
+    }
+   },
+   "name": "heat_source to b_heat_ht",
+   "orientation": "v",
+   "showlegend": true,
+   "textposition": "auto",
+   "x": [
+    "sum of variable costs [Euros]"
+   ],
+   "xaxis": "x",
+   "y": [
+    -0.0
+   ],
+   "yaxis": "y",
+   "type": "bar"
+  },
+  {
+   "hovertemplate": "variable=heat_storage to b_heat_mt<br>type=%{x}<br>Py_ORC=%{y}<extra></extra>",
+   "legendgroup": "heat_storage to b_heat_mt",
+   "marker": {
+    "color": "#00cc96",
+    "pattern": {
+     "shape": ""
+    }
+   },
+   "name": "heat_storage to b_heat_mt",
+   "orientation": "v",
+   "showlegend": true,
+   "textposition": "auto",
+   "x": [
+    "sum of variable costs [Euros]"
+   ],
+   "xaxis": "x",
+   "y": [
+    -0.0
+   ],
+   "yaxis": "y",
+   "type": "bar"
+  },
+  {
+   "hovertemplate": "variable=orc to b_electricity<br>type=%{x}<br>Py_ORC=%{y}<extra></extra>",
+   "legendgroup": "orc to b_electricity",
+   "marker": {
+    "color": "#ab63fa",
+    "pattern": {
+     "shape": ""
+    }
+   },
+   "name": "orc to b_electricity",
+   "orientation": "v",
+   "showlegend": true,
+   "textposition": "auto",
+   "x": [
+    "sum of variable costs [Euros]"
+   ],
+   "xaxis": "x",
+   "y": [
+    -0.0
+   ],
+   "yaxis": "y",
+   "type": "bar"
+  },
+  {
+   "hovertemplate": "variable=orc to b_heat_lt<br>type=%{x}<br>Py_ORC=%{y}<extra></extra>",
+   "legendgroup": "orc to b_heat_lt",
+   "marker": {
+    "color": "#FFA15A",
+    "pattern": {
+     "shape": ""
+    }
+   },
+   "name": "orc to b_heat_lt",
+   "orientation": "v",
+   "showlegend": true,
+   "textposition": "auto",
+   "x": [
+    "sum of variable costs [Euros]"
+   ],
+   "xaxis": "x",
+   "y": [
+    -0.0
+   ],
+   "yaxis": "y",
+   "type": "bar"
+  },
+  {
+   "hovertemplate": "variable=pyrolysis to b_biochar_raw<br>type=%{x}<br>Py_ORC=%{y}<extra></extra>",
+   "legendgroup": "pyrolysis to b_biochar_raw",
+   "marker": {
+    "color": "#19d3f3",
+    "pattern": {
+     "shape": ""
+    }
+   },
+   "name": "pyrolysis to b_biochar_raw",
+   "orientation": "v",
+   "showlegend": true,
+   "textposition": "auto",
+   "x": [
+    "sum of variable costs [Euros]"
+   ],
+   "xaxis": "x",
+   "y": [
+    -0.0
+   ],
+   "yaxis": "y",
+   "type": "bar"
+  },
+  {
+   "hovertemplate": "variable=pyrolysis to b_syngas_hot<br>type=%{x}<br>Py_ORC=%{y}<extra></extra>",
+   "legendgroup": "pyrolysis to b_syngas_hot",
+   "marker": {
+    "color": "#FF6692",
+    "pattern": {
+     "shape": ""
+    }
+   },
+   "name": "pyrolysis to b_syngas_hot",
+   "orientation": "v",
+   "showlegend": true,
+   "textposition": "auto",
+   "x": [
+    "sum of variable costs [Euros]"
+   ],
+   "xaxis": "x",
+   "y": [
+    -0.0
+   ],
+   "yaxis": "y",
+   "type": "bar"
+  },
+  {
+   "hovertemplate": "variable=syngas_storage to b_syngas_cold<br>type=%{x}<br>Py_ORC=%{y}<extra></extra>",
+   "legendgroup": "syngas_storage to b_syngas_cold",
+   "marker": {
+    "color": "#B6E880",
+    "pattern": {
+     "shape": ""
+    }
+   },
+   "name": "syngas_storage to b_syngas_cold",
+   "orientation": "v",
+   "showlegend": true,
+   "textposition": "auto",
+   "x": [
+    "sum of variable costs [Euros]"
+   ],
+   "xaxis": "x",
+   "y": [
+    -0.0
+   ],
+   "yaxis": "y",
+   "type": "bar"
+  },
+  {
+   "hovertemplate": "variable=electricity_storage to None<br>type=%{x}<br>Py_ORC=%{y}<extra></extra>",
+   "legendgroup": "electricity_storage to None",
+   "marker": {
+    "color": "#FF97FF",
+    "pattern": {
+     "shape": ""
+    }
+   },
+   "name": "electricity_storage to None",
+   "orientation": "v",
+   "showlegend": true,
+   "textposition": "auto",
+   "x": [
+    "equivalent periodical costs of investment [Euros]"
+   ],
+   "xaxis": "x",
+   "y": [
+    -263.75415567855816
+   ],
+   "yaxis": "y",
+   "type": "bar"
+  },
+  {
+   "hovertemplate": "variable=heat_storage to None<br>type=%{x}<br>Py_ORC=%{y}<extra></extra>",
+   "legendgroup": "heat_storage to None",
+   "marker": {
+    "color": "#FECB52",
+    "pattern": {
+     "shape": ""
+    }
+   },
+   "name": "heat_storage to None",
+   "orientation": "v",
+   "showlegend": true,
+   "textposition": "auto",
+   "x": [
+    "equivalent periodical costs of investment [Euros]"
+   ],
+   "xaxis": "x",
+   "y": [
+    -3.9696671654607782
+   ],
+   "yaxis": "y",
+   "type": "bar"
+  },
+  {
+   "hovertemplate": "variable=syngas_storage to None<br>type=%{x}<br>Py_ORC=%{y}<extra></extra>",
+   "legendgroup": "syngas_storage to None",
+   "marker": {
+    "color": "#636efa",
+    "pattern": {
+     "shape": ""
+    }
+   },
+   "name": "syngas_storage to None",
+   "orientation": "v",
+   "showlegend": true,
+   "textposition": "auto",
+   "x": [
+    "equivalent periodical costs of investment [Euros]"
+   ],
+   "xaxis": "x",
+   "y": [
+    -0.0
+   ],
+   "yaxis": "y",
+   "type": "bar"
+  },
+  {
+   "hovertemplate": "variable=biomass_dryer<br>type=%{x}<br>Py_ORC=%{y}<extra></extra>",
+   "legendgroup": "biomass_dryer",
+   "marker": {
+    "color": "#EF553B",
+    "pattern": {
+     "shape": ""
+    }
+   },
+   "name": "biomass_dryer",
+   "orientation": "v",
+   "showlegend": true,
+   "textposition": "auto",
+   "x": [
+    "ep_costs for existing capacity [Euros]"
+   ],
+   "xaxis": "x",
+   "y": [
+    NaN
+   ],
+   "yaxis": "y",
+   "type": "bar"
+  },
+  {
+   "hovertemplate": "variable=pyrolysis<br>type=%{x}<br>Py_ORC=%{y}<extra></extra>",
+   "legendgroup": "pyrolysis",
+   "marker": {
+    "color": "#00cc96",
+    "pattern": {
+     "shape": ""
+    }
+   },
+   "name": "pyrolysis",
+   "orientation": "v",
+   "showlegend": true,
+   "textposition": "auto",
+   "x": [
+    "ep_costs for existing capacity [Euros]"
+   ],
+   "xaxis": "x",
+   "y": [
+    -11093.000120570958
+   ],
+   "yaxis": "y",
+   "type": "bar"
+  },
+  {
+   "hovertemplate": "variable=certificate_generator<br>type=%{x}<br>Py_ORC=%{y}<extra></extra>",
+   "legendgroup": "certificate_generator",
+   "marker": {
+    "color": "#ab63fa",
+    "pattern": {
+     "shape": ""
+    }
+   },
+   "name": "certificate_generator",
+   "orientation": "v",
+   "showlegend": true,
+   "textposition": "auto",
+   "x": [
+    "ep_costs for existing capacity [Euros]"
+   ],
+   "xaxis": "x",
+   "y": [
+    NaN
+   ],
+   "yaxis": "y",
+   "type": "bar"
+  },
+  {
+   "hovertemplate": "variable=condensor<br>type=%{x}<br>Py_ORC=%{y}<extra></extra>",
+   "legendgroup": "condensor",
+   "marker": {
+    "color": "#FFA15A",
+    "pattern": {
+     "shape": ""
+    }
+   },
+   "name": "condensor",
+   "orientation": "v",
+   "showlegend": true,
+   "textposition": "auto",
+   "x": [
+    "ep_costs for existing capacity [Euros]"
+   ],
+   "xaxis": "x",
+   "y": [
+    -0.0
+   ],
+   "yaxis": "y",
+   "type": "bar"
+  },
+  {
+   "hovertemplate": "variable=combustor<br>type=%{x}<br>Py_ORC=%{y}<extra></extra>",
+   "legendgroup": "combustor",
+   "marker": {
+    "color": "#19d3f3",
+    "pattern": {
+     "shape": ""
+    }
+   },
+   "name": "combustor",
+   "orientation": "v",
+   "showlegend": true,
+   "textposition": "auto",
+   "x": [
+    "ep_costs for existing capacity [Euros]"
+   ],
+   "xaxis": "x",
+   "y": [
+    -0.0
+   ],
+   "yaxis": "y",
+   "type": "bar"
+  },
+  {
+   "hovertemplate": "variable=heat_exchanger<br>type=%{x}<br>Py_ORC=%{y}<extra></extra>",
+   "legendgroup": "heat_exchanger",
+   "marker": {
+    "color": "#FF6692",
+    "pattern": {
+     "shape": ""
+    }
+   },
+   "name": "heat_exchanger",
+   "orientation": "v",
+   "showlegend": true,
+   "textposition": "auto",
+   "x": [
+    "ep_costs for existing capacity [Euros]"
+   ],
+   "xaxis": "x",
+   "y": [
+    -12.141768305052103
+   ],
+   "yaxis": "y",
+   "type": "bar"
+  },
+  {
+   "hovertemplate": "variable=orc<br>type=%{x}<br>Py_ORC=%{y}<extra></extra>",
+   "legendgroup": "orc",
+   "marker": {
+    "color": "#B6E880",
+    "pattern": {
+     "shape": ""
+    }
+   },
+   "name": "orc",
+   "orientation": "v",
+   "showlegend": true,
+   "textposition": "auto",
+   "x": [
+    "ep_costs for existing capacity [Euros]"
+   ],
+   "xaxis": "x",
+   "y": [
+    -215.7467041815127
+   ],
+   "yaxis": "y",
+   "type": "bar"
+  },
+  {
+   "hoverinfo": "text+y",
+   "marker": {
+    "color": "black",
+    "size": 15,
+    "symbol": "diamond"
+   },
+   "mode": "markers",
+   "name": "Total",
+   "text": [
+    "Sum of cash flow and epc"
+   ],
+   "x": [
+    "total"
+   ],
+   "y": [
+    166197.95447306705
+   ],
+   "type": "scatter"
+  }
+ ],
+ "layout": {
+  "xaxis": {
+   "anchor": "y",
+   "domain": [
+    0.0,
+    1.0
+   ],
+   "title": {
+    "text": "type"
+   }
+  },
+  "yaxis": {
+   "anchor": "x",
+   "domain": [
+    0.0,
+    1.0
+   ],
+   "title": {
+    "text": "Py_ORC"
+   }
+  },
+  "legend": {
+   "title": {
+    "text": "variable"
+   },
+   "tracegroupgap": 0
+  },
+  "margin": {
+   "t": 60
+  },
+  "barmode": "relative"
+ }
+}

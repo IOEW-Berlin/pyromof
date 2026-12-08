@@ -1,0 +1,120 @@
+variable;type;golden_input_data_1;golden_input_data_2
+b_biochar to biochar_market;sum of flow;15708.0;36699.6
+b_biochar to biochar_market;sum of variable costs [Euros];-78540.0;-183498.0
+b_biochar_raw to certificate_generator;sum of flow;15708.0;36699.6
+b_biochar_raw to certificate_generator;sum of variable costs [Euros];0.0;0.0
+b_biomass to biomass_dryer;sum of flow;168000.0;168000.0
+b_biomass to biomass_dryer;sum of variable costs [Euros];0.0;0.0
+b_biomass_dry to pyrolysis;sum of flow;142800.0;142800.0
+b_biomass_dry to pyrolysis;sum of variable costs [Euros];0.0;0.0
+b_co2 to co2_market;sum of flow;36835.26;85680.0
+b_co2 to co2_market;sum of variable costs [Euros];-4604.407499999999;-10710.0
+b_electricity to electricity_grid;sum of flow;6.821210263296962e-13;11229.737968412832
+b_electricity to electricity_grid;sum of variable costs [Euros];-4.678327059082221e-14;-828.3113906235158
+b_electricity to electricity_grid_subsidy;sum of flow;164244.0636222985;
+b_electricity to electricity_grid_subsidy;sum of variable costs [Euros];-32261.514159934803;
+b_electricity to electricity_storage;sum of flow;0.0;4890.946122852178
+b_electricity to electricity_storage;sum of variable costs [Euros];0.0;0.0
+b_electricity to power_to_heat;sum of flow;0.0;
+b_electricity to power_to_heat;sum of variable costs [Euros];0.0;
+b_h2 to h2_market;sum of flow;0.0;
+b_h2 to h2_market;sum of variable costs [Euros];0.0;
+b_heat_ht to heat_exchanger;sum of flow;;147278.25
+b_heat_ht to heat_exchanger;sum of variable costs [Euros];;0.0
+b_heat_ht to heat_ht_excess;sum of flow;0.0;0.0
+b_heat_ht to heat_ht_excess;sum of variable costs [Euros];0.0;0.0
+b_heat_ht to orc;sum of flow;;52641.750000000015
+b_heat_ht to orc;sum of variable costs [Euros];;0.0
+b_heat_ht to pyrolysis;sum of flow;0.0;14280.0
+b_heat_ht to pyrolysis;sum of variable costs [Euros];0.0;0.0
+b_heat_lt to biomass_dryer;sum of flow;16845.36;16845.36
+b_heat_lt to biomass_dryer;sum of variable costs [Euros];0.0;0.0
+b_heat_lt to heat_lt_excess;sum of flow;33433.43498641792;0.0
+b_heat_lt to heat_lt_excess;sum of variable costs [Euros];0.0;0.0
+b_heat_mt to heat_demand_mt;sum of flow;184648.46210435824;132504.2583057513
+b_heat_mt to heat_demand_mt;sum of variable costs [Euros];-11078.907726261494;-7950.255498345077
+b_heat_mt to heat_storage;sum of flow;0.0;835.958329013643
+b_heat_mt to heat_storage;sum of variable costs [Euros];0.0;0.0
+b_oil to oil_market;sum of flow;;0.0
+b_oil to oil_market;sum of variable costs [Euros];;0.0
+b_syngas_cold to chp;sum of flow;335191.9665761194;
+b_syngas_cold to chp;sum of variable costs [Euros];0.0;
+b_syngas_cold to combustor_cold;sum of flow;;0.0
+b_syngas_cold to combustor_cold;sum of variable costs [Euros];;0.0
+b_syngas_cold to syngas_storage;sum of flow;10461.671865671584;0.0
+b_syngas_cold to syngas_storage;sum of variable costs [Euros];0.0;0.0
+b_syngas_hot to combustor_hot;sum of flow;;214200.0
+b_syngas_hot to combustor_hot;sum of variable costs [Euros];;0.0
+b_syngas_hot to condensor;sum of flow;413834.3999999999;0.0
+b_syngas_hot to condensor;sum of variable costs [Euros];0.0;0.0
+b_syngas_hot to pyrolysis_t_variator;sum of flow;45981.59999999999;
+b_syngas_hot to pyrolysis_t_variator;sum of variable costs [Euros];0.0;
+b_syngas_hot to torch;sum of flow;0.0;
+b_syngas_hot to torch;sum of variable costs [Euros];0.0;
+biomass to b_biomass;sum of flow;168000.0;168000.0
+biomass to b_biomass;sum of variable costs [Euros];25200.0;25200.0
+biomass_dryer;ep_costs for existing capacity [Euros];;
+biomass_dryer to b_biomass_dry;sum of flow;142800.0;142800.0
+biomass_dryer to b_biomass_dry;sum of variable costs [Euros];0.0;0.0
+certificate_generator;ep_costs for existing capacity [Euros];;
+certificate_generator to b_biochar;sum of flow;15708.0;36699.6
+certificate_generator to b_biochar;sum of variable costs [Euros];0.0;0.0
+certificate_generator to b_co2;sum of flow;36835.26;85680.0
+certificate_generator to b_co2;sum of variable costs [Euros];0.0;0.0
+chp to b_electricity;built capacity;1303.524314462685;
+chp to b_electricity;equivalent periodical costs of investment [Euros];2642.8060474125705;
+chp to b_electricity;sum of flow;164244.0636222985;
+chp to b_electricity;sum of variable costs [Euros];0.0;
+chp to b_heat_lt;sum of flow;50278.794986417925;
+chp to b_heat_lt;sum of variable costs [Euros];0.0;
+chp to b_heat_mt;sum of flow;107261.42930435824;
+chp to b_heat_mt;sum of variable costs [Euros];0.0;
+combustor;ep_costs for existing capacity [Euros];;0.0
+combustor_cold to b_heat_ht;sum of flow;;0.0
+combustor_cold to b_heat_ht;sum of variable costs [Euros];;0.0
+combustor_hot to b_heat_ht;sum of flow;;214200.0
+combustor_hot to b_heat_ht;sum of variable costs [Euros];;0.0
+condensor;ep_costs for existing capacity [Euros];;0.0
+condensor to b_heat_mt;sum of flow;77387.0328;0.0
+condensor to b_heat_mt;sum of variable costs [Euros];0.0;0.0
+condensor to b_oil;sum of flow;0.0;0.0
+condensor to b_oil;sum of variable costs [Euros];0.0;0.0
+condensor to b_syngas_cold;built capacity;2003.0;
+condensor to b_syngas_cold;equivalent periodical costs of investment [Euros];0.0;
+condensor to b_syngas_cold;sum of flow;336447.3672;0.0
+condensor to b_syngas_cold;sum of variable costs [Euros];0.0;0.0
+electricity_storage to None;built capacity;0.0;401.3096137110623
+electricity_storage to None;equivalent periodical costs of investment [Euros];0.0;263.75415567855816
+electricity_storage to b_electricity;sum of flow;0.0;4539.499091265007
+electricity_storage to b_electricity;sum of variable costs [Euros];0.0;0.0
+heat_exchanger;ep_costs for existing capacity [Euros];;12.141768305052103
+heat_exchanger to b_heat_mt;sum of flow;;132550.42500000005
+heat_exchanger to b_heat_mt;sum of variable costs [Euros];;0.0
+heat_source to b_heat_ht;sum of flow;;0.0
+heat_source to b_heat_ht;sum of variable costs [Euros];;0.0
+heat_storage to None;built capacity;0.0;308.1173639953433
+heat_storage to None;equivalent periodical costs of investment [Euros];0.0;3.9696671654607782
+heat_storage to b_heat_mt;sum of flow;0.0;789.7916347649049
+heat_storage to b_heat_mt;sum of variable costs [Euros];0.0;0.0
+objective;objective [Euros];-98570.43894786;-177518.84306612334
+objective with exogenous investment costs;objective [Euros];-92230.810960666;-166197.95447306582
+orc;ep_costs for existing capacity [Euros];;215.7467041815127
+orc to b_electricity;sum of flow;;11581.185000000003
+orc to b_electricity;sum of variable costs [Euros];;0.0
+orc to b_heat_lt;sum of flow;;16845.36
+orc to b_heat_lt;sum of variable costs [Euros];;0.0
+power_to_heat to b_heat_mt;built capacity;0.0;
+power_to_heat to b_heat_mt;equivalent periodical costs of investment [Euros];0.0;
+power_to_heat to b_heat_mt;sum of flow;0.0;
+power_to_heat to b_heat_mt;sum of variable costs [Euros];0.0;
+pyrolysis;ep_costs for existing capacity [Euros];6339.627987194006;11093.000120570958
+pyrolysis to b_biochar_raw;sum of flow;14280.0;36699.6
+pyrolysis to b_biochar_raw;sum of variable costs [Euros];0.0;0.0
+pyrolysis to b_syngas_hot;sum of flow;459816.0;214200.0
+pyrolysis to b_syngas_hot;sum of variable costs [Euros];0.0;0.0
+pyrolysis_t_variator to b_biochar_raw;sum of flow;1428.0;
+pyrolysis_t_variator to b_biochar_raw;sum of variable costs [Euros];0.0;
+syngas_storage to None;built capacity;1315.1816059701418;0.0
+syngas_storage to None;equivalent periodical costs of investment [Euros];71.58439092255342;0.0
+syngas_storage to b_syngas_cold;sum of flow;9206.271241790992;0.0
+syngas_storage to b_syngas_cold;sum of variable costs [Euros];0.0;0.0
