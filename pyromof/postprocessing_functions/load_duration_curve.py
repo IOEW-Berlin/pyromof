@@ -35,14 +35,15 @@ def sort_values_descending(df: pd.DataFrame, column: str) -> pd.Series:
 
 def create_plot(sorted_column, xlabel, ylabel, title, save_path):
     """Plot the load duration curve."""
-    plt.figure(figsize=(10, 6))
-    plt.plot(range(len(sorted_column)), sorted_column.values)
-    plt.xlabel(xlabel)
-    plt.ylabel(ylabel)
-    plt.title(title)
-    plt.grid(True)
-    plt.savefig(save_path)
-    plt.close()
+    with plt.rc_context({"font.size": 14}):
+        plt.figure(figsize=(10, 6))
+        plt.plot(range(len(sorted_column)), sorted_column.values)
+        plt.xlabel(xlabel)
+        plt.ylabel(ylabel)
+        plt.title(title)
+        plt.grid(True)
+        plt.savefig(save_path)
+        plt.close()
 
 
 def plot_load_duration_curves(scenario=None):
