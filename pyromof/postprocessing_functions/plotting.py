@@ -1,4 +1,5 @@
 import os
+import textwrap
 
 import pandas as pd
 import plotly.express as px
@@ -112,10 +113,27 @@ def plot_amount_sequences(sequences_in_kg, sequences_in_kWh, scenario, RESULTS):
     fig.update_yaxes(title_text="kg/hour", row=1)
     fig.update_yaxes(title_text="kWh/hour", row=2)
     fig.update_layout(
+        font_size=18,
         hoverlabel_namelength=-1,
         # One legend per subplot; a double click on its title hides or shows all its lines
-        legend=dict(title_text="kg/hour", y=1, yanchor="top", titledoubleclick="toggle"),
-        legend2=dict(title_text="kWh/hour", y=0.425, yanchor="top", titledoubleclick="toggle"),
+        # The legends have a smaller font, so the long lists of flows fit next to the subplots.
+        # They start a bit further right, so they do not cover the last date of the x-axis
+        legend=dict(
+            title_text="kg/hour",
+            x=1.04,
+            y=1,
+            yanchor="top",
+            titledoubleclick="toggle",
+            font_size=15,
+        ),
+        legend2=dict(
+            title_text="kWh/hour",
+            x=1.04,
+            y=0.425,
+            yanchor="top",
+            titledoubleclick="toggle",
+            font_size=15,
+        ),
     )
     fig.write_html(os.path.join(RESULTS, "amount_sequences_{}.html".format(scenario)))
 
@@ -170,7 +188,7 @@ def plot_cost_sequences(df_dict, scenario, RESULTS):
                 )
             )
         dashtypenumber = dashtypenumber + 1
-    fig.update_layout(yaxis=dict(title="Euros/hour"))
+    fig.update_layout(font_size=18, yaxis=dict(title="Euros/hour"))
     fig.write_html(os.path.join(RESULTS, "cost_sequences_{}.html".format(scenario)))
 
 
@@ -178,6 +196,10 @@ def plot_cost_scalars(scalcosts, scenario, RESULTS):
     total = scalcosts[scenario].sum()
     # Items without costs are not shown in the plot
     scalcosts = scalcosts[scalcosts[scenario].fillna(0).abs() > 1e-9]
+    # Long labels are wrapped into several lines, so they can be written horizontally
+    scalcosts = scalcosts.assign(
+        type=scalcosts["type"].map(lambda label: "<br>".join(textwrap.wrap(label, 20)))
+    )
 
     fig = px.bar(scalcosts, x="type", y=scenario, color="variable", barmode="stack")
 
@@ -197,7 +219,7 @@ def plot_cost_scalars(scalcosts, scenario, RESULTS):
     )
 
     # Plot negative values below the x-axis
-    fig.update_layout(barmode="relative")
+    fig.update_layout(font_size=18, barmode="relative", xaxis_tickangle=0)
     # Save plot as html
     fig.write_html(os.path.join(RESULTS, "cost_scalars_{}.html".format(scenario)))
 
@@ -215,6 +237,7 @@ def plot_storage_content(storage_content, scenario, RESULTS):
                 name=col,
             )
         )
+    fig.update_layout(font_size=18)
     fig.write_html(os.path.join(RESULTS, "storage_content_{}.html".format(scenario)))
 
 
@@ -269,7 +292,7 @@ def plot_demand_and_revenue_for_elec_and_heat(profiles, sinks, scenario, RESULTS
 
     fig.update_yaxes(title_text="EUR/kWh", row=1)
     fig.update_yaxes(title_text="kWh/hour", row=2)
-    fig.update_layout(hoverlabel_namelength=-1)
+    fig.update_layout(font_size=18, hoverlabel_namelength=-1)
     fig.write_html(os.path.join(RESULTS, "demand_and_revenue_{}.html".format(scenario)))
 
 

@@ -93,6 +93,7 @@ def plot_cost_scalars_comparison(multiscenario_scalcosts, scenarios, RESULTS):
 
     # Plot negative values left of the y-axis and use thinner bars
     fig.update_layout(
+        font_size=18,
         barmode="relative",
         bargap=0.5,
         colorway=px.colors.qualitative.Plotly + px.colors.qualitative.D3,
