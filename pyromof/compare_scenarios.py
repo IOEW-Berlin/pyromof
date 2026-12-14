@@ -64,13 +64,18 @@ def plot_cost_scalars_comparison(multiscenario_scalcosts, scenarios, RESULTS):
     scalcosts_in_thousands = multiscenario_scalcosts[scenarios] / 1000
 
     for i, variable in enumerate(multiscenario_scalcosts.variable):
+        values = scalcosts_in_thousands.iloc[i, :]
+        # Only the component is shown, the bus of a flow (b_...) is left out
+        label = next(part for part in variable.split(" to ") if not part.startswith("b_"))
         fig.add_trace(
             go.Bar(
-                name=variable,
-                x=scalcosts_in_thousands.iloc[i, :],
+                name=label,
+                x=values,
                 y=scenarios,
                 orientation="h",
                 hovertemplate="%{x:.1f}",
+                # Costs are listed in the legend left of the plot, revenues in the right one
+                legend="legend2" if values.sum() < 0 else "legend",
             )
         )
 
@@ -97,6 +102,9 @@ def plot_cost_scalars_comparison(multiscenario_scalcosts, scenarios, RESULTS):
         barmode="relative",
         bargap=0.5,
         colorway=px.colors.qualitative.Plotly + px.colors.qualitative.D3,
+        # A double click on the title of a legend hides or shows all its items
+        legend=dict(title_text="Revenues", titledoubleclick="toggle"),
+        legend2=dict(title_text="Costs", x=-0.1, xanchor="right", titledoubleclick="toggle"),
         xaxis=dict(
             title="Revenues and costs [thousand Euros]", zeroline=True, zerolinecolor="black"
         ),
