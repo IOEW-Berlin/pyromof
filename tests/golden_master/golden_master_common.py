@@ -5,6 +5,8 @@ functions to compare results with reference results.
 The golden master test has two stages:
 - The frozen optimization results in tests/files/golden_master/frozen are created by
   generate_frozen.py from the golden input files in tests/files/golden_master/inputs.
+  test_golden_master_optimize.py runs the optimization again and compares it with them.
+  It needs the solver set in optimize.py.
 - test_golden_master_frozen.py compares the preprocessing with the frozen results. It runs the
   postprocessing, the plots and the comparison of scenarios on the frozen results and compares
   them with tests/files/golden_master/reference.
@@ -25,6 +27,8 @@ from unittest import mock
 
 import numpy as np
 import pandas as pd
+from oemof.solph import EnergySystem, Model
+from pyomo.environ import SolverFactory
 
 from pyromof import optimize
 
@@ -34,6 +38,9 @@ INPUT_DIR = GOLDEN_MASTER_DIR / "inputs"
 INPUT_FILES = sorted(INPUT_DIR.glob("golden_input_data_*.xlsx"))
 FROZEN_DIR = GOLDEN_MASTER_DIR / "frozen"
 REFERENCE_DIR = GOLDEN_MASTER_DIR / "reference"
+# The objective and the solver settings (solver, options, version) of the frozen optimization,
+# saved by generate_frozen.py in the scenario folder
+OBJECTIVE_FILE = "objective.csv"
 
 UPDATE_GOLDEN = os.environ.get("UPDATE_GOLDEN") == "1"
 # Numbers may differ slightly between operating systems
@@ -56,7 +63,8 @@ def frozen_scenario_dir(input_file):
 
 def run_optimization(input_file, work_dir):
     """
-    Runs the optimization for one input file inside work_dir and returns the scenario folder.
+    Runs the optimization for one input file inside work_dir and returns the scenario folder and
+    the solver, its options set in optimize.py and its version.
     optimize reads input_data.xlsx from the current working directory and writes the results
     to ROOT_PATH/results, so both are redirected to work_dir.
     """
@@ -68,11 +76,31 @@ def run_optimization(input_file, work_dir):
         with (
             mock.patch("builtins.input", return_value="no"),
             mock.patch.object(optimize, "ROOT_PATH", work_dir),
+            # Solves as usual, but records the call to know the solver and its options
+            mock.patch.object(Model, "solve", autospec=True, side_effect=Model.solve) as solve,
         ):
             optimize.optimize()
     finally:
         os.chdir(previous_cwd)
-    return only_subfolder(work_dir / "results", input_file)
+    solve_arguments = solve.call_args.kwargs
+    version = SolverFactory(solve_arguments["solver"]).version()
+    solver_settings = {
+        "solver": solve_arguments["solver"],
+        # As text, so the options can be saved in a csv and compared
+        "solver options": json.dumps(solve_arguments.get("cmdline_options", {}), sort_keys=True),
+        "solver version": ".".join(map(str, version)) if version else "unknown",
+    }
+    return only_subfolder(work_dir / "results", input_file), solver_settings
+
+
+def read_meta_results(scenario_dir):
+    """
+    Returns objective and solver status of an optimization. The es_dump is only read directly
+    after the optimization that wrote it, as it may not be readable with other package versions.
+    """
+    es = EnergySystem()
+    es.restore(scenario_dir / "dumping_space", "es_dump.oemof")
+    return es.results["meta"]
 
 
 def decode_binary_arrays(value):
