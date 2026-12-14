@@ -84,7 +84,9 @@ def calculate_storage_charging_cycles(scalars, sequences, storage):
 
 def calculate_high_load_hours(sequences, scalars, converters, min_load_value=0.85):
     # The generator is chp or the orc, depending on the scenario
-    generators = [g for g in ["chp", "orc"] if f"{g} to b_electricity" in sequences.columns]
+    generators = [
+        g for g in ["chp", "orc"] if f"{g} to b_electricity" in sequences.columns
+    ]
     if len(generators) != 1:
         raise ValueError(
             f"Exactly one generator (chp or orc) is expected in the results, found: {generators}"
@@ -125,30 +127,46 @@ def measure_flexibility(scenarios: list):
             os.path.join(SCENARIO_RESULTS, "scalar_results.csv"), sep=";", index_col=0
         )
         profiles = pd.read_excel(
-            os.path.join(SCENARIO_META_INFO, "input_data.xlsx"),
+            os.path.join(
+                SCENARIO_META_INFO,
+                "input_preprocessed",
+                "input_data_with_applied_policies.xlsx",
+            ),
             sheet_name="profiles",
             index_col=0,
         )
         storage = pd.read_excel(
-            os.path.join(SCENARIO_META_INFO, "input_data.xlsx"),
+            os.path.join(
+                SCENARIO_META_INFO,
+                "input_preprocessed",
+                "input_data_with_applied_policies.xlsx",
+            ),
             sheet_name="storage",
             index_col=0,
         )
 
         converters = pd.read_excel(
-            os.path.join(SCENARIO_META_INFO, "input_data.xlsx"),
-            sheet_name="converter",
+            os.path.join(
+                SCENARIO_META_INFO,
+                "input_preprocessed",
+                "input_data_with_applied_policies.xlsx",
+            ),
+            sheet_name="converters",
             index_col=0,
         )
 
         fed_in_at_negative_price, share_of_total_electricity_fed_in = (
-            calculate_electricity_fed_in_at_negative_price_timesteps(sequences, profiles)
+            calculate_electricity_fed_in_at_negative_price_timesteps(
+                sequences, profiles
+            )
         )
         pyrolysis_full_load_hours = calculate_pyrolysis_full_load_hours(sequences)
 
         charging_cycles = calculate_storage_charging_cycles(scalars, sequences, storage)
 
-        high_load_hours_percentage = calculate_high_load_hours(sequences, scalars, converters)
+        high_load_hours_percentage = calculate_high_load_hours(
+            sequences, scalars, converters
+        )
 
         results.loc["fed_in_at_negative_price", scenario] = fed_in_at_negative_price
         results.loc["share_of_total_electricity_fed_in", scenario] = (
@@ -156,7 +174,8 @@ def measure_flexibility(scenarios: list):
         )
         results.loc["pyrolysis_full_load_hours", scenario] = pyrolysis_full_load_hours
         results.loc[
-            "time_at_85%_load (%); minimum time for biogas in germany is 11,4%", scenario
+            "time_at_85%_load (%); minimum time for biogas in germany is 11,4%",
+            scenario,
         ] = high_load_hours_percentage
 
         # Append charging_cycles to results DataFrame
