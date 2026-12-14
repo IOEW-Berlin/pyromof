@@ -260,11 +260,13 @@ def create_energysystem(
     # SOURCES
     for source_label in sources.label.tolist():
         row = sources.loc[sources.label == source_label, :]
+        # An empty capacity means the source is unlimited
+        capacity = row.nominal_capacity.item()
         source = solph.components.Source(
             label=source_label,
             outputs={
                 busd[row.bus_out.item()]: solph.Flow(
-                    nominal_capacity=row.nominal_capacity.item(),
+                    nominal_capacity=None if pd.isna(capacity) else capacity,
                     variable_costs=get_value_or_profile(
                         row, "variable_costs", profiles
                     ),
