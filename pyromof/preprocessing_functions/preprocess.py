@@ -112,7 +112,7 @@ def validate_input_data_column_types(input_file):
             "max": "numeric|str",
             "capex": "numeric",
             "lifetime": "numeric",
-            "variable_costs": "numeric",
+            "variable_costs": "numeric|str",
         },
         "converter": {
             "nominal_capacity": "numeric",
