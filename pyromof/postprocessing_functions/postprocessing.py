@@ -181,8 +181,10 @@ def add_investment_amount_to_scalar_results(scalars, scalar_results, epcs):
 
     investmentcost_dict = {}
     for key, value in dict.items():
+        # The component is the side of the flow that is not a bus
+        component = next(part for part in key.split(" to ") if not part.startswith("b_"))
         investmentcost_dict[key] = (
-            dict[key] * epcs.loc[epcs["object"].apply(lambda x: key.startswith(x)), "value"].item()
+            value * epcs.loc[epcs["object"].apply(component.startswith), "value"].item()
         )
     scalar_results = helpers.add_items_to_scalar_results(
         investmentcost_dict,
