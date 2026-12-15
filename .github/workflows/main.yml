@@ -18,10 +18,17 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install .
 
+      # The solver for the golden master test of the optimization
+      - name: Install cbc
+        run: |
+          Invoke-WebRequest https://github.com/coin-or/Cbc/releases/download/releases/2.10.13/Cbc-releases.2.10.13-windows-2025-msvs-v17-Release-x64.zip -OutFile cbc.zip
+          Expand-Archive cbc.zip -DestinationPath cbc
+          "$PWD\cbc\bin" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+
       - name: Test with pytest
         run: |
           pip install pytest
-          pytest tests/test_postprocessing.py
+          pytest tests/test_postprocessing.py tests/golden_master
     
   lint:
     runs-on: windows-latest
