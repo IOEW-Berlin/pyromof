@@ -3,15 +3,12 @@ Golden master test for the preprocessing, postprocessing, plots and comparison o
 the steps of the pipeline that run without a solver.
 
 The frozen optimization results in tests/files/golden_master/frozen (created by
-generate_frozen.py) contain the results of the preprocessing, so the preprocessing is compared
-with them. After an intended change of the preprocessing, run generate_frozen.py again.
+update_golden_master.py) contain the results of the preprocessing, so the preprocessing is
+compared with them.
 
 The postprocessing, the plots and the comparison of scenarios are run on the frozen results.
 Their results are compared with the reference results in tests/files/golden_master/reference.
-After an intended change of these results, create new reference results with
-    UPDATE_GOLDEN=1 pytest tests/golden_master
-and check the changes of the reference results before committing them.
-See golden_master_common.py for the order of the steps after a change of the optimization.
+After an intended change of the results, run update_golden_master.py.
 """
 
 import shutil

@@ -15,7 +15,7 @@ The test fails if the solver or its options in optimize.py differ from those of 
 results. It assumes that the solver is accurate to at least 0.01 %, with a larger MIPGap it may
 fail although nothing is wrong. Another solver version is only noted in the message, as it may
 explain small differences.
-After an intended change of the optimization, run generate_frozen.py again.
+After an intended change of the optimization, run update_golden_master.py.
 """
 
 import math
@@ -84,7 +84,7 @@ def test_optimize(input_file, tmp_path):
         value = solver_settings[name]
         assert value == frozen[name].item(), (
             f"The frozen results were created with {name} {frozen[name].item()}, but optimize.py "
-            f"uses {value}. Run generate_frozen.py again."
+            f"uses {value}. Run update_golden_master.py."
         )
 
     # An infeasible model does not raise an error in optimize, so the status is checked first

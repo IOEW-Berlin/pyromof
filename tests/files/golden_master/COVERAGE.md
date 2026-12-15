@@ -4,7 +4,7 @@ The golden master test only checks the components and policies that are active i
 input files. A passing test says nothing about the rest.
 
 Update this file when a golden input file changes. When a new component or policy is added to
-pyromof, activate it in a golden input file and run `generate_frozen.py` again, otherwise the
+pyromof, activate it in a golden input file and run `update_golden_master.py`, otherwise the
 test does not cover it.
 
 ## Golden input files

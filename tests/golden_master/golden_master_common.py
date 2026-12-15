@@ -1,20 +1,19 @@
 """
-Paths and functions shared by the golden master tests and generate_frozen.py, including the
+Paths and functions shared by the golden master tests and update_golden_master.py, including the
 functions to compare results with reference results.
 
 The golden master test has two stages:
 - The frozen optimization results in tests/files/golden_master/frozen are created by
-  generate_frozen.py from the golden input files in tests/files/golden_master/inputs.
+  update_golden_master.py from the golden input files in tests/files/golden_master/inputs.
   test_golden_master_optimize.py runs the optimization again and compares it with them.
   It needs the solver set in optimize.py.
 - test_golden_master_frozen.py compares the preprocessing with the frozen results. It runs the
   postprocessing, the plots and the comparison of scenarios on the frozen results and compares
   them with tests/files/golden_master/reference.
 
-After an intended change of the preprocessing, the optimization or the input data template:
-1. Run python tests/golden_master/generate_frozen.py
-2. Create new reference results with UPDATE_GOLDEN=1 pytest tests/golden_master,
-   as they are based on the frozen results.
+After an intended change of the results, run
+    python tests/golden_master/update_golden_master.py
+It shows the changes and, if you accept them, updates the frozen results and the reference.
 """
 
 import base64
@@ -39,7 +38,7 @@ INPUT_FILES = sorted(INPUT_DIR.glob("golden_input_data_*.xlsx"))
 FROZEN_DIR = GOLDEN_MASTER_DIR / "frozen"
 REFERENCE_DIR = GOLDEN_MASTER_DIR / "reference"
 # The objective and the solver settings (solver, options, version) of the frozen optimization,
-# saved by generate_frozen.py in the scenario folder
+# saved by update_golden_master.py in the scenario folder
 OBJECTIVE_FILE = "objective.csv"
 
 UPDATE_GOLDEN = os.environ.get("UPDATE_GOLDEN") == "1"
@@ -169,7 +168,8 @@ def check_against_reference(output_files, reference_dir, rtol=RTOL, atol=ATOL):
     """
     Compares the output files with the reference files. csv files and figures are compared
     with the tolerances rtol and atol, of png files only the existence is checked.
-    With UPDATE_GOLDEN=1, the output files are saved as new reference files instead.
+    With UPDATE_GOLDEN=1, set by update_golden_master.py, the output files are saved as new
+    reference files instead.
     """
     if UPDATE_GOLDEN:
         shutil.rmtree(reference_dir, ignore_errors=True)
@@ -183,7 +183,7 @@ def check_against_reference(output_files, reference_dir, rtol=RTOL, atol=ATOL):
         return
 
     assert reference_dir.exists(), (
-        f"No reference results in {reference_dir}, create them with UPDATE_GOLDEN=1"
+        f"No reference results in {reference_dir}, create them with update_golden_master.py"
     )
     reference_names = {file.name for file in reference_dir.iterdir()}
     outputs = {reference_name(file): file for file in output_files}
