@@ -1,0 +1,216 @@
+{
+ "data": [
+  {
+   "hoverinfo": "name+y",
+   "name": "b_biochar to biochar_market",
+   "x": [
+    "golden_input_data_1",
+    "golden_input_data_2"
+   ],
+   "y": [
+    78540.0,
+    183498.0
+   ],
+   "type": "bar"
+  },
+  {
+   "hoverinfo": "name+y",
+   "name": "b_co2 to co2_market",
+   "x": [
+    "golden_input_data_1",
+    "golden_input_data_2"
+   ],
+   "y": [
+    4604.407499999999,
+    10710.0
+   ],
+   "type": "bar"
+  },
+  {
+   "hoverinfo": "name+y",
+   "name": "b_electricity to electricity_grid",
+   "x": [
+    "golden_input_data_1",
+    "golden_input_data_2"
+   ],
+   "y": [
+    4.678327059082221e-14,
+    828.3113906235158
+   ],
+   "type": "bar"
+  },
+  {
+   "hoverinfo": "name+y",
+   "name": "b_electricity to electricity_grid_subsidy",
+   "x": [
+    "golden_input_data_1",
+    "golden_input_data_2"
+   ],
+   "y": [
+    32261.514159934803,
+    NaN
+   ],
+   "type": "bar"
+  },
+  {
+   "hoverinfo": "name+y",
+   "name": "b_heat_mt to heat_demand_mt",
+   "x": [
+    "golden_input_data_1",
+    "golden_input_data_2"
+   ],
+   "y": [
+    11078.907726261494,
+    7950.255498345077
+   ],
+   "type": "bar"
+  },
+  {
+   "hoverinfo": "name+y",
+   "name": "biomass to b_biomass",
+   "x": [
+    "golden_input_data_1",
+    "golden_input_data_2"
+   ],
+   "y": [
+    -25200.0,
+    -25200.0
+   ],
+   "type": "bar"
+  },
+  {
+   "hoverinfo": "name+y",
+   "name": "chp to b_electricity",
+   "x": [
+    "golden_input_data_1",
+    "golden_input_data_2"
+   ],
+   "y": [
+    -2642.8060474125705,
+    NaN
+   ],
+   "type": "bar"
+  },
+  {
+   "hoverinfo": "name+y",
+   "name": "electricity_storage to None",
+   "x": [
+    "golden_input_data_1",
+    "golden_input_data_2"
+   ],
+   "y": [
+    -0.0,
+    -263.75415567855816
+   ],
+   "type": "bar"
+  },
+  {
+   "hoverinfo": "name+y",
+   "name": "heat_exchanger",
+   "x": [
+    "golden_input_data_1",
+    "golden_input_data_2"
+   ],
+   "y": [
+    NaN,
+    -12.141768305052103
+   ],
+   "type": "bar"
+  },
+  {
+   "hoverinfo": "name+y",
+   "name": "heat_storage to None",
+   "x": [
+    "golden_input_data_1",
+    "golden_input_data_2"
+   ],
+   "y": [
+    -0.0,
+    -3.9696671654607782
+   ],
+   "type": "bar"
+  },
+  {
+   "hoverinfo": "name+y",
+   "name": "orc",
+   "x": [
+    "golden_input_data_1",
+    "golden_input_data_2"
+   ],
+   "y": [
+    NaN,
+    -215.7467041815127
+   ],
+   "type": "bar"
+  },
+  {
+   "hoverinfo": "name+y",
+   "name": "pyrolysis",
+   "x": [
+    "golden_input_data_1",
+    "golden_input_data_2"
+   ],
+   "y": [
+    -6339.627987194006,
+    -11093.000120570958
+   ],
+   "type": "bar"
+  },
+  {
+   "hoverinfo": "name+y",
+   "name": "syngas_storage to None",
+   "x": [
+    "golden_input_data_1",
+    "golden_input_data_2"
+   ],
+   "y": [
+    -71.58439092255342,
+    -0.0
+   ],
+   "type": "bar"
+  },
+  {
+   "hoverinfo": "text+y",
+   "marker": {
+    "color": "black",
+    "size": 15,
+    "symbol": "diamond"
+   },
+   "mode": "markers",
+   "name": "Total",
+   "text": [
+    "Total"
+   ],
+   "x": [
+    "golden_input_data_1"
+   ],
+   "y": [
+    92230.81096066716
+   ],
+   "type": "scatter"
+  },
+  {
+   "hoverinfo": "text+y",
+   "marker": {
+    "color": "black",
+    "size": 15,
+    "symbol": "diamond"
+   },
+   "mode": "markers",
+   "name": "Total",
+   "text": [
+    "Total"
+   ],
+   "x": [
+    "golden_input_data_2"
+   ],
+   "y": [
+    166197.95447306705
+   ],
+   "type": "scatter"
+  }
+ ],
+ "layout": {
+  "barmode": "relative"
+ }
+}

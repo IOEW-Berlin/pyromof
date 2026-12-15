@@ -1,0 +1,8 @@
+;golden_input_data_1;golden_input_data_2
+fed_in_at_negative_price;0.0;339.7706817237618
+share_of_total_electricity_fed_in;0.0;3.025633213165558
+pyrolysis_full_load_hours;168.0;168.0
+"time_at_85%_load (%); minimum time for biogas in germany is 11,4%";8.284023668639055;0.0
+charging_cycles_electricity_storage;0;12.187463135068564
+charging_cycles_heat_storage;0;2.7131165805581707
+charging_cycles_syngas_storage;7.954545454545455;0

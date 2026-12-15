@@ -1,0 +1,6 @@
+name;policy category;relevant activated policies;value (euro)
+electricity_storage;capex;subsidy for electricity storage: lump sum;0.0
+feed_in_revenue;opex;sliding premium + limitation of subsidized full load hours;-32261.5
+government_payment;opex;sliding premium + limitation of subsidized full load hours;-17743.1
+market_payment;opex;sliding premium + limitation of subsidized full load hours;-14518.4
+flexibility_bonus_remuneration;capex;flexibility bonus;1634.6
