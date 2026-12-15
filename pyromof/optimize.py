@@ -759,21 +759,43 @@ def create_energysystem(
 
     if "biomass_dryer" in components:
         row = converters.loc[converters.label == "biomass_dryer"]
-        biomass_dryer = solph.components.Converter(
-            label="biomass_dryer",
-            inputs={
-                busd[row.bus_in_1.item()]: solph.Flow(),
-                busd[row.bus_in_2.item()]: solph.Flow(),
-            },
-            outputs={
-                busd[row.bus_out_1.item()]: solph.Flow(),
-            },
-            conversion_factors={
-                busd[row.bus_in_1.item()]: row.eff_in_1.item(),
-                busd[row.bus_in_2.item()]: row.eff_in_2.item(),
-                busd[row.bus_out_1.item()]: row.eff_out_1.item(),
-            },
-        )
+        if row.investment.item() is False:
+            biomass_dryer = solph.components.Converter(
+                label="biomass_dryer",
+                inputs={
+                    busd[row.bus_in_1.item()]: solph.Flow(),
+                    busd[row.bus_in_2.item()]: solph.Flow(),
+                },
+                outputs={
+                    busd[row.bus_out_1.item()]: solph.Flow(),
+                },
+                conversion_factors={
+                    busd[row.bus_in_1.item()]: row.eff_in_1.item(),
+                    busd[row.bus_in_2.item()]: row.eff_in_2.item(),
+                    busd[row.bus_out_1.item()]: row.eff_out_1.item(),
+                },
+            )
+        if row.investment.item() is True:
+            epc = epcs["biomass_dryer"]
+            biomass_dryer = solph.components.Converter(
+                label="biomass_dryer",
+                inputs={
+                    busd[row.bus_in_1.item()]: solph.Flow(),
+                    busd[row.bus_in_2.item()]: solph.Flow(),
+                },
+                outputs={
+                    busd[row.bus_out_1.item()]: solph.Flow(
+                        nominal_capacity=solph.Investment(
+                            ep_costs=epc, minimum=row.minimum.item()
+                        )
+                    ),
+                },
+                conversion_factors={
+                    busd[row.bus_in_1.item()]: row.eff_in_1.item(),
+                    busd[row.bus_in_2.item()]: row.eff_in_2.item(),
+                    busd[row.bus_out_1.item()]: row.eff_out_1.item(),
+                },
+            )
         es.add(biomass_dryer)
 
     # STORAGE
@@ -1101,8 +1123,7 @@ def create_energysystem(
 
     print("Solving the model...")
     om.solve(
-        solver="cbc",
-        solver="gurobi", # e.g. cbc, gurobi
+        solver="cbc",  # e.g. cbc, gurobi
         tee=True,
         # cmdline_options={"MIPGap":0.02, "MIPFocus": 1, "TimeLimit": 1800},
     )
